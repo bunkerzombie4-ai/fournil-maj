@@ -1,0 +1,11 @@
+FOURNIL EN FOLIE - un jeu du P'tit Fournil Games, 2026
+MUSIQUES
+"Musette du fournil" et bruitages : fabriqués par le jeu.
+RandomMind, "The Old Tower Inn" ; Jonathan So, "Fields of Ice" : CC0 1.0 (opengameart.org)
+Scott Buckley, "Fate and Fortune", "Song of the Forge" : CC BY 4.0 - www.scottbuckley.com.au (fichiers réencodés)
+LOGICIELS
+Three.js (MIT), PeerJS (MIT)
+
+Polices Fraunces et Nunito (SIL Open Font License 1.1), via Fontsource.
+
+Voix de la leçon : Romain Gehin
