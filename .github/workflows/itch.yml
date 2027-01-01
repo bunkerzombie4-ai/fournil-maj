@@ -1,0 +1,30 @@
+name: Envoi vers itch.io
+# envoie le jeu et l'APK sur la page itch.io à chaque version (clé : secret BUTLER_API_KEY)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: itch
+  cancel-in-progress: true
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer le jeu et l'APK
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then
+            echo "::warning::Secret BUTLER_API_KEY absent : rien n'a été envoyé."
+            exit 0
+          fi
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d /tmp/butler && chmod +x /tmp/butler/butler
+          version=$(sed -n '3s/^nom=//p' maj.txt)
+          mkdir /tmp/web && rsync -a --exclude .git --exclude .github --exclude apk --exclude .nojekyll ./ /tmp/web/
+          /tmp/butler/butler push /tmp/web bunkzom/le-fournil-en-folie:html5 --userversion "$version"
+          /tmp/butler/butler push apk/Fournil-en-Folie.apk bunkzom/le-fournil-en-folie:android --userversion "$version"
